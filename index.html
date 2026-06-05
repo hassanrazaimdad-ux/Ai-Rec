@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1a4a6b" />
+  <meta name="description" content="Dr. Fahad Zain Psychiatrist Clinic - Book appointments online, chat with AI assistant, manage your mental health care." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Dr. Fahad Clinic" />
+
+  <title>Dr. Fahad Zain | Psychiatrist Clinic</title>
+
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet" />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       SPLASH SCREEN — shown on first load
+  ============================================================ -->
+  <div id="splash-screen" class="splash">
+    <div class="splash-inner">
+      <div class="splash-logo">
+        <div class="splash-icon">🧠</div>
+        <h1 class="splash-title">Dr. Fahad Zain</h1>
+        <p class="splash-sub">Psychiatrist Clinic</p>
+      </div>
+      <div class="splash-loader">
+        <div class="loader-bar"><div class="loader-fill"></div></div>
+      </div>
+      <p class="splash-tagline">Your mental wellness, our priority</p>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MAIN APP SHELL
+  ============================================================ -->
+  <div id="app" class="app hidden">
+
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="header-left">
+        <div class="header-logo">🧠</div>
+        <div class="header-info">
+          <span class="header-title">Dr. Fahad Zain</span>
+          <span class="header-sub">Psychiatrist</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="status-badge">
+          <span class="status-dot" id="clinic-status-dot"></span>
+          <span id="clinic-status-text">Checking...</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Page Container -->
+    <main class="page-container">
+
+      <!-- ======================================================
+           PAGE: HOME / DASHBOARD
+      ====================================================== -->
+      <section id="page-home" class="page active">
+        <div class="hero-card">
+          <div class="hero-pattern"></div>
+          <div class="hero-content">
+            <h2 class="hero-greeting" id="greeting-text">Good day!</h2>
+            <p class="hero-desc">Welcome to Dr. Fahad Zain's Psychiatrist Clinic. Professional mental health care in Nawabshah.</p>
+            <button class="btn-primary pulse" onclick="app.navigateTo('book')">
+              📅 Book Appointment
+            </button>
+          </div>
+          <div class="hero-illustration">🏥</div>
+        </div>
+
+        <!-- Clinic Info Cards -->
+        <div class="info-grid">
+          <div class="info-card">
+            <div class="info-icon">🕐</div>
+            <div class="info-body">
+              <div class="info-label">Working Hours</div>
+              <div class="info-value">3:00 PM – 9:00 PM</div>
+              <div class="info-note">Mon – Fri</div>
+            </div>
+          </div>
+          <div class="info-card">
+            <div class="info-icon">💰</div>
+            <div class="info-body">
+              <div class="info-label">Consultation Fee</div>
+              <div class="info-value">PKR 1,000</div>
+              <div class="info-note">Per visit</div>
+            </div>
+          </div>
+          <div class="info-card" onclick="app.openMap()">
+            <div class="info-icon">📍</div>
+            <div class="info-body">
+              <div class="info-label">Location</div>
+              <div class="info-value">Sakrand Road</div>
+              <div class="info-note">Nawabshah, Pakistan</div>
+            </div>
+          </div>
+          <div class="info-card" onclick="app.callClinic()">
+            <div class="info-icon">📞</div>
+            <div class="info-body">
+              <div class="info-label">Quick Actions</div>
+              <div class="info-value">Get Directions</div>
+              <div class="info-note">Tap to open map</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Upcoming Appointment Preview -->
+        <div id="home-upcoming" class="upcoming-preview hidden">
+          <div class="section-header">
+            <h3>Your Next Appointment</h3>
+          </div>
+          <div id="home-upcoming-card" class="appt-preview-card"></div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="section-header">
+          <h3>Quick Actions</h3>
+        </div>
+        <div class="quick-actions">
+          <button class="qa-btn" onclick="app.navigateTo('book')">
+            <span class="qa-icon">📅</span>
+            <span>Book</span>
+          </button>
+          <button class="qa-btn" onclick="app.navigateTo('appointments')">
+            <span class="qa-icon">📋</span>
+            <span>My Appts</span>
+          </button>
+          <button class="qa-btn" onclick="app.navigateTo('chat')">
+            <span class="qa-icon">💬</span>
+            <span>AI Chat</span>
+          </button>
+          <button class="qa-btn" onclick="app.navigateTo('about')">
+            <span class="qa-icon">ℹ️</span>
+            <span>About</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ======================================================
+           PAGE: BOOK APPOINTMENT
+      ====================================================== -->
+      <section id="page-book" class="page">
+        <div class="page-header">
+          <h2>Book Appointment</h2>
+          <p>Fill in your details to schedule a visit</p>
+        </div>
+
+        <div class="form-card">
+          <!-- Step 1: Patient Info -->
+          <div id="step-1" class="form-step active">
+            <div class="step-indicator">
+              <div class="step-dot active">1</div>
+              <div class="step-line"></div>
+              <div class="step-dot">2</div>
+              <div class="step-line"></div>
+              <div class="step-dot">3</div>
+            </div>
+            <h3 class="step-title">Patient Information</h3>
+
+            <div class="form-group">
+              <label class="form-label">Full Name <span class="req">*</span></label>
+              <input type="text" id="patient-name" class="form-input" placeholder="Enter your full name" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone Number <span class="req">*</span></label>
+              <input type="tel" id="patient-phone" class="form-input" placeholder="03XX-XXXXXXX" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Age <span class="req">*</span></label>
+              <input type="number" id="patient-age" class="form-input" placeholder="Your age" min="1" max="120" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Gender</label>
+              <select id="patient-gender" class="form-input">
+                <option value="">Select gender</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+                <option value="other">Other / Prefer not to say</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Reason for Visit <span class="req">*</span></label>
+              <textarea id="patient-reason" class="form-input form-textarea" placeholder="Briefly describe your concern (e.g., anxiety, depression, stress, sleep issues...)"></textarea>
+            </div>
+
+            <button class="btn-primary full-width" onclick="app.nextStep(1)">
+              Continue →
+            </button>
+          </div>
+
+          <!-- Step 2: Select Date & Slot -->
+          <div id="step-2" class="form-step">
+            <div class="step-indicator">
+              <div class="step-dot done">✓</div>
+              <div class="step-line active"></div>
+              <div class="step-dot active">2</div>
+              <div class="step-line"></div>
+              <div class="step-dot">3</div>
+            </div>
+            <h3 class="step-title">Choose Date & Time</h3>
+
+            <div class="form-group">
+              <label class="form-label">Select Date <span class="req">*</span></label>
+              <input type="date" id="appt-date" class="form-input" />
+            </div>
+
+            <div id="slot-container" class="slot-container hidden">
+              <label class="form-label">Available Time Slots</label>
+              <div id="slots-grid" class="slots-grid"></div>
+            </div>
+
+            <div id="slot-loading" class="slot-loading hidden">
+              <div class="loading-spinner"></div>
+              <p>Loading available slots...</p>
+            </div>
+
+            <div class="step-buttons">
+              <button class="btn-secondary" onclick="app.prevStep(2)">← Back</button>
+              <button class="btn-primary" onclick="app.nextStep(2)">Continue →</button>
+            </div>
+          </div>
+
+          <!-- Step 3: Confirm -->
+          <div id="step-3" class="form-step">
+            <div class="step-indicator">
+              <div class="step-dot done">✓</div>
+              <div class="step-line active"></div>
+              <div class="step-dot done">✓</div>
+              <div class="step-line active"></div>
+              <div class="step-dot active">3</div>
+            </div>
+            <h3 class="step-title">Confirm Appointment</h3>
+
+            <div id="booking-summary" class="booking-summary"></div>
+
+            <div class="notice-box">
+              <span>⚠️</span>
+              <p>Please arrive 10 minutes early. Bring a previous prescription if available. Consultation fee is <strong>PKR 1,000</strong>.</p>
+            </div>
+
+            <div class="step-buttons">
+              <button class="btn-secondary" onclick="app.prevStep(3)">← Back</button>
+              <button class="btn-primary" onclick="app.confirmBooking()">✅ Confirm Booking</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================
+           PAGE: MY APPOINTMENTS
+      ====================================================== -->
+      <section id="page-appointments" class="page">
+        <div class="page-header">
+          <h2>My Appointments</h2>
+          <p>View and manage your bookings</p>
+        </div>
+
+        <div class="tab-bar">
+          <button class="tab-btn active" onclick="app.showTab('upcoming', this)">Upcoming</button>
+          <button class="tab-btn" onclick="app.showTab('past', this)">Past</button>
+          <button class="tab-btn" onclick="app.showTab('cancelled', this)">Cancelled</button>
+        </div>
+
+        <div id="appointments-list" class="appointments-list">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- ======================================================
+           PAGE: AI CHAT ASSISTANT
+      ====================================================== -->
+      <section id="page-chat" class="page">
+        <div class="chat-header">
+          <div class="chat-avatar">🤖</div>
+          <div class="chat-info">
+            <div class="chat-name">AI Receptionist</div>
+            <div class="chat-status">Dr. Fahad Zain Clinic</div>
+          </div>
+          <div class="lang-selector">
+            <button class="lang-btn active" onclick="app.setLang('en', this)">EN</button>
+            <button class="lang-btn" onclick="app.setLang('ur', this)">اردو</button>
+            <button class="lang-btn" onclick="app.setLang('sd', this)">سنڌي</button>
+          </div>
+        </div>
+
+        <div id="chat-messages" class="chat-messages">
+          <!-- Messages rendered by JS -->
+        </div>
+
+        <!-- Quick Reply Chips -->
+        <div class="quick-chips" id="quick-chips">
+          <button class="chip" onclick="app.sendQuickReply('timing')">🕐 Timings</button>
+          <button class="chip" onclick="app.sendQuickReply('fee')">💰 Fee</button>
+          <button class="chip" onclick="app.sendQuickReply('location')">📍 Location</button>
+          <button class="chip" onclick="app.sendQuickReply('book')">📅 Book Appt</button>
+          <button class="chip" onclick="app.sendQuickReply('doctor')">👨‍⚕️ About Doctor</button>
+        </div>
+
+        <div class="chat-input-area">
+          <input type="text" id="chat-input" class="chat-input" placeholder="Type your question..." onkeypress="app.chatKeyPress(event)" />
+          <button class="chat-send-btn" onclick="app.sendMessage()">➤</button>
+        </div>
+      </section>
+
+      <!-- ======================================================
+           PAGE: ABOUT / CLINIC INFO
+      ====================================================== -->
+      <section id="page-about" class="page">
+        <div class="page-header">
+          <h2>Clinic Information</h2>
+          <p>Everything you need to know</p>
+        </div>
+
+        <div class="doctor-profile-card">
+          <div class="doctor-avatar">👨‍⚕️</div>
+          <div class="doctor-details">
+            <h3>Dr. Fahad Zain</h3>
+            <p class="doctor-spec">Psychiatrist</p>
+            <p class="doctor-desc">Specialist in mental health, providing compassionate care for anxiety, depression, stress disorders, and other psychiatric conditions.</p>
+          </div>
+        </div>
+
+        <div class="info-section">
+          <h3 class="section-title">Clinic Details</h3>
+
+          <div class="detail-row">
+            <span class="detail-icon">📍</span>
+            <div class="detail-body">
+              <div class="detail-label">Address</div>
+              <div class="detail-value">Sakrand Road, Nawabshah, Sindh, Pakistan</div>
+            </div>
+          </div>
+
+          <div class="detail-row">
+            <span class="detail-icon">🕐</span>
+            <div class="detail-body">
+              <div class="detail-label">Working Hours</div>
+              <div class="detail-value">Monday to Friday, 3:00 PM – 9:00 PM</div>
+            </div>
+          </div>
+
+          <div class="detail-row">
+            <span class="detail-icon">💰</span>
+            <div class="detail-body">
+              <div class="detail-label">Consultation Fee</div>
+              <div class="detail-value">PKR 1,000 per visit</div>
+            </div>
+          </div>
+
+          <div class="detail-row">
+            <span class="detail-icon">🏖️</span>
+            <div class="detail-body">
+              <div class="detail-label">Off Days</div>
+              <div class="detail-value">Saturday & Sunday (Public holidays may vary)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-section">
+          <h3 class="section-title">Services Offered</h3>
+          <div class="services-grid">
+            <div class="service-chip">😰 Anxiety Disorders</div>
+            <div class="service-chip">😔 Depression</div>
+            <div class="service-chip">😤 Stress Management</div>
+            <div class="service-chip">😴 Sleep Disorders</div>
+            <div class="service-chip">🧠 OCD</div>
+            <div class="service-chip">💊 Medication Management</div>
+            <div class="service-chip">👥 Family Counseling</div>
+            <div class="service-chip">🎯 ADHD</div>
+            <div class="service-chip">😨 PTSD</div>
+            <div class="service-chip">🔄 Bipolar Disorder</div>
+          </div>
+        </div>
+
+        <div class="info-section">
+          <h3 class="section-title">Important Notes</h3>
+          <div class="notes-list">
+            <div class="note-item">📋 Please bring previous prescriptions / medical reports if available.</div>
+            <div class="note-item">⏰ Arrive 10 minutes before your scheduled time.</div>
+            <div class="note-item">🚫 Appointments not cancelled 2 hours in advance will be marked as no-show.</div>
+            <div class="note-item">📱 You will receive a reminder for your appointment.</div>
+          </div>
+        </div>
+
+        <div class="action-buttons">
+          <button class="btn-primary full-width" onclick="app.navigateTo('book')">📅 Book an Appointment</button>
+          <button class="btn-outline full-width" onclick="app.openMap()">📍 Get Directions</button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" onclick="app.navigateTo('home')" id="nav-home">
+        <span class="nav-icon">🏠</span>
+        <span class="nav-label">Home</span>
+      </button>
+      <button class="nav-btn" onclick="app.navigateTo('book')" id="nav-book">
+        <span class="nav-icon">📅</span>
+        <span class="nav-label">Book</span>
+      </button>
+      <button class="nav-btn" onclick="app.navigateTo('appointments')" id="nav-appointments">
+        <span class="nav-icon">📋</span>
+        <span class="nav-label">Appointments</span>
+        <span class="nav-badge hidden" id="appt-badge">0</span>
+      </button>
+      <button class="nav-btn" onclick="app.navigateTo('chat')" id="nav-chat">
+        <span class="nav-icon">💬</span>
+        <span class="nav-label">AI Chat</span>
+      </button>
+      <button class="nav-btn" onclick="app.navigateTo('about')" id="nav-about">
+        <span class="nav-icon">ℹ️</span>
+        <span class="nav-label">About</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <!-- ============================================================
+       MODAL OVERLAY
+  ============================================================ -->
+  <div id="modal-overlay" class="modal-overlay hidden" onclick="app.closeModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
